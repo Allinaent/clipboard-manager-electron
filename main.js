@@ -2,6 +2,14 @@ global.win = null
 global.title = 'Clipboard Manager Electron'
 
 const { app, dialog } = require('electron')
+const path = require('path')
+
+// In development mode, use local data directory
+if (process.env.NODE_ENV === 'development') {
+  const localDataDir = path.join(__dirname, 'data')
+  app.setPath('userData', localDataDir)
+}
+
 const createWindow = require('./lib/create_window')
 
 require('./lib/events')()
