@@ -2,6 +2,14 @@ global.win = null
 global.title = 'Clipboard Manager Electron'
 
 const { app, dialog } = require('electron')
+const path = require('path')
+
+const isDev = !app.isPackaged
+if (isDev) {
+  const devDataPath = path.join(__dirname, 'dev-data')
+  app.setPath('userData', devDataPath)
+}
+
 const createWindow = require('./lib/create_window')
 
 require('./lib/events')()
