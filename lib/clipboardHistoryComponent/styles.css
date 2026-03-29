@@ -11,10 +11,37 @@ body {
     padding: 5px;
     word-wrap: break-word;
     border-radius: 3px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 .item:hover, .item.active{
     cursor: pointer;
     border: 1px solid red;
 }
-  
+
+.item.pinned {
+    border: 1px solid gold;
+    background: #4a4035;
+}
+
+.item .content {
+    flex: 1;
+    margin-right: 10px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.star-btn {
+    color: gold;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 2px 5px;
+    user-select: none;
+    flex-shrink: 0;
+}
+
+.star-btn:hover {
+    transform: scale(1.2);
+}
