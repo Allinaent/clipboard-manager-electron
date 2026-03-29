@@ -11,10 +11,39 @@ body {
     padding: 5px;
     word-wrap: break-word;
     border-radius: 3px;
+    display: flex;
+    align-items: center;
 }
 
 .item:hover, .item.active{
     cursor: pointer;
     border: 1px solid red;
 }
-  
+
+.item.pinned {
+    background: #3a5a3a;
+    border-color: #4CAF50;
+}
+
+.star-btn {
+    cursor: pointer;
+    font-size: 16px;
+    color: #888;
+    margin-right: 8px;
+    user-select: none;
+    flex-shrink: 0;
+    transition: color 0.2s;
+}
+
+.star-btn:hover {
+    color: #FFD700;
+}
+
+.star-btn.active {
+    color: #FFD700;
+}
+
+.item-content {
+    flex: 1;
+    cursor: pointer;
+}
